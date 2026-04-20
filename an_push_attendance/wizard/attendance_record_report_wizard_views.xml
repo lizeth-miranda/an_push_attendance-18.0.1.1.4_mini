@@ -1,0 +1,64 @@
+<odoo>
+<record id="view_attendance_record_report_wizard" model="ir.ui.view">
+    <field name="name">attendance.record.report.wizard.form</field>
+    <field name="model">attendance.record.report.wizard</field>
+    <field name="arch" type="xml">
+<form>
+    <group>
+        <group>
+            <field name="filter_by"/>
+          <field name="department_id"
+       invisible="filter_by != 'department'"
+       required="filter_by == 'department'"/>
+
+<field name="employee_ids" widget="many2many_tags"
+       invisible="filter_by == 'department' or filter_by == 'device' or filter_by == 'pin'"
+       required="filter_by == 'employee'"/>
+
+<field name="device_ids" widget="many2many_tags"
+       invisible="filter_by != 'device'"
+       required="filter_by == 'device'"/>
+
+<field name="pin_ids" widget="many2many_tags"
+       invisible="filter_by != 'pin'"
+       required="filter_by == 'pin'"/>
+        </group>
+        <group>
+            <field name="date_filter"/>
+            <field name="start_date"/>
+            <field name="end_date"/>
+            <field name="combine_sheets"/>
+            <field name="show_all_days"/>
+        </group>
+    </group>
+<footer>
+    <button name="export_excel" string="Export Excel" type="object" class="btn-primary"/>
+<!--    <button name="export_pdf" string="Export PDF" type="object" class="btn-secondary"/>-->
+    <button string="Cancel" class="btn-secondary" special="cancel"/>
+</footer>
+</form>
+    </field>
+</record>
+
+<record id="action_attendance_record_report_wizard" model="ir.actions.act_window">
+    <field name="name">Attendance Record Report</field>
+    <field name="type">ir.actions.act_window</field>
+    <field name="res_model">attendance.record.report.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+</record>
+
+<!-- Reports Menu -->
+<menuitem id="menu_attendance_reports"
+          name="Reports"
+          parent="menu_attendance_devices_root"
+          sequence="90"/>
+
+<!-- Menu -->
+<menuitem id="menu_attendance_record_report"
+          name="Attendance Record Report"
+          action="action_attendance_record_report_wizard"
+          parent="menu_attendance_reports"
+          sequence="101"/>
+
+</odoo>

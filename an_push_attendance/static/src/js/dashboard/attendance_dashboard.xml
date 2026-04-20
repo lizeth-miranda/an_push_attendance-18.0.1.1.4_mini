@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="an_push_attendance.AttendanceDashboard">
+        <div class="o_attendance_dashboard o_action" style="overflow-y: auto; height: calc(100vh - 50px);">
+            <!-- Header -->
+            <div class="dashboard-header d-flex justify-content-between align-items-center mb-4 p-3 bg-white rounded shadow-sm">
+                <div>
+                    <h2 class="mb-0">Attendance Dashboard</h2>
+                    <small class="text-muted">Real-time attendance device monitoring</small>
+                </div>
+                <button class="btn btn-primary" t-on-click="refresh">
+                    <i class="fa fa-refresh me-1"/> Refresh
+                </button>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="text-center py-5">
+                    <i class="fa fa-spinner fa-spin fa-3x text-primary"/>
+                    <p class="mt-3 text-muted">Loading dashboard...</p>
+                </div>
+            </t>
+
+            <t t-else="">
+                <t t-if="state.data">
+                    <!-- Device KPIs Row -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="section-title">
+                                <i class="fa fa-server me-2"/> Devices Overview
+                            </h4>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="kpi-card bg-primary text-white" t-on-click="openDevices" style="cursor: pointer;">
+                                <div class="kpi-icon">
+                                    <i class="fa fa-desktop fa-2x"/>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-value"><t t-esc="state.data.device_kpis.total"/></div>
+                                    <div class="kpi-label">Total Devices</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="kpi-card bg-success text-white" t-on-click="openOnlineDevices" style="cursor: pointer;">
+                                <div class="kpi-icon">
+                                    <i class="fa fa-check-circle fa-2x"/>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-value"><t t-esc="state.data.device_kpis.online"/></div>
+                                    <div class="kpi-label">Online</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="kpi-card bg-warning" t-on-click="openWarningDevices" style="cursor: pointer;">
+                                <div class="kpi-icon">
+                                    <i class="fa fa-exclamation-triangle fa-2x"/>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-value"><t t-esc="state.data.device_kpis.warning"/></div>
+                                    <div class="kpi-label">Warning</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="kpi-card bg-danger text-white" t-on-click="openOfflineDevices" style="cursor: pointer;">
+                                <div class="kpi-icon">
+                                    <i class="fa fa-times-circle fa-2x"/>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-value"><t t-esc="state.data.device_kpis.offline"/></div>
+                                    <div class="kpi-label">Offline</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Commands and Users KPIs Row -->
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <h4 class="section-title">
+                                <i class="fa fa-terminal me-2"/> Commands
+                            </h4>
+                            <div class="row">
+                                <div class="col-6 mb-3">
+                                    <div class="kpi-card border-info" t-on-click="openPendingCommands" style="cursor: pointer;">
+                                        <div class="kpi-icon text-info">
+                                            <i class="fa fa-paper-plane fa-2x"/>
+                                        </div>
+                                        <div class="kpi-content">
+                                            <div class="kpi-value text-info"><t t-esc="state.data.command_kpis.pending"/></div>
+                                            <div class="kpi-label">Pending</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6 mb-3">
+                                    <div class="kpi-card border-danger" t-on-click="openFailedCommands" style="cursor: pointer;">
+                                        <div class="kpi-icon text-danger">
+                                            <i class="fa fa-exclamation-circle fa-2x"/>
+                                        </div>
+                                        <div class="kpi-content">
+                                            <div class="kpi-value text-danger"><t t-esc="state.data.command_kpis.failed"/></div>
+                                            <div class="kpi-label">Failed</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="section-title">
+                                <i class="fa fa-users me-2"/> Device Users
+                            </h4>
+                            <div class="row">
+                                <div class="col-4 mb-3">
+                                    <div class="kpi-card border-primary" t-on-click="openAllUsers" style="cursor: pointer;">
+                                        <div class="kpi-content text-center">
+                                            <div class="kpi-value text-primary"><t t-esc="state.data.user_kpis.total"/></div>
+                                            <div class="kpi-label">Total</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-4 mb-3">
+                                    <div class="kpi-card border-success">
+                                        <div class="kpi-content text-center">
+                                            <div class="kpi-value text-success"><t t-esc="state.data.user_kpis.mapped"/></div>
+                                            <div class="kpi-label">Mapped</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-4 mb-3">
+                                    <div class="kpi-card border-warning" t-on-click="openUnmappedUsers" style="cursor: pointer;">
+                                        <div class="kpi-content text-center">
+                                            <div class="kpi-value text-warning"><t t-esc="state.data.user_kpis.unmapped"/></div>
+                                            <div class="kpi-label">Unmapped</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Attendance and Active Devices Lists Row -->
+                    <div class="row mb-4">
+                        <!-- Recent Attendance -->
+                        <div class="col-md-6 mb-3">
+                            <div class="list-card bg-white rounded shadow-sm">
+                                <div class="list-header p-3 border-bottom">
+                                    <h5 class="mb-0">
+                                        <i class="fa fa-history me-2"/> Recent Attendance
+                                    </h5>
+                                </div>
+                                <div class="list-body">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Employee</th>
+                                                <th>Device</th>
+                                                <th>Time</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="state.data.recent_attendance" t-as="record" t-key="record.id">
+                                                <tr style="cursor: pointer;" t-on-click="() => this.openAttendanceRecord(record.id)">
+                                                    <td><t t-esc="record.employee"/></td>
+                                                    <td><t t-esc="record.device"/></td>
+                                                    <td><small><t t-esc="record.timestamp"/></small></td>
+                                                    <td>
+                                                        <span t-attf-class="badge {{getStatusBadgeClass(record.status)}}">
+                                                            <t t-esc="record.status"/>
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                            <t t-if="!state.data.recent_attendance.length">
+                                                <tr>
+                                                    <td colspan="4" class="text-center text-muted py-4">
+                                                        No recent attendance records
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Devices -->
+                        <div class="col-md-6 mb-3">
+                            <div class="list-card bg-white rounded shadow-sm">
+                                <div class="list-header p-3 border-bottom">
+                                    <h5 class="mb-0">
+                                        <i class="fa fa-server me-2"/> Active Devices
+                                    </h5>
+                                </div>
+                                <div class="list-body">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Serial</th>
+                                                <th>Status</th>
+                                                <th>Last Seen</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="state.data.devices" t-as="device" t-key="device.id">
+                                                <tr style="cursor: pointer;" t-on-click="() => this.openDevice(device.id)">
+                                                    <td><t t-esc="device.name"/></td>
+                                                    <td><small><t t-esc="device.serial"/></small></td>
+                                                    <td>
+                                                        <span t-attf-class="badge {{getStatusBadgeClass(device.status)}}">
+                                                            <t t-esc="device.status"/>
+                                                        </span>
+                                                    </td>
+                                                    <td><small><t t-esc="device.last_handshake"/></small></td>
+                                                </tr>
+                                            </t>
+                                            <t t-if="!state.data.devices.length">
+                                                <tr>
+                                                    <td colspan="4" class="text-center text-muted py-4">
+                                                        No active devices
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attendance KPIs Row -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <h4 class="section-title">
+                                <i class="fa fa-clock-o me-2"/> Attendance Statistics
+                            </h4>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="kpi-card border-primary" t-on-click="openTodayAttendance" style="cursor: pointer;">
+                                <div class="kpi-icon text-primary">
+                                    <i class="fa fa-calendar-check-o fa-2x"/>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-value text-primary"><t t-esc="state.data.attendance_kpis.today"/></div>
+                                    <div class="kpi-label">Today</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="kpi-card border-info" t-on-click="openWeekAttendance" style="cursor: pointer;">
+                                <div class="kpi-icon text-info">
+                                    <i class="fa fa-calendar fa-2x"/>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-value text-info"><t t-esc="state.data.attendance_kpis.week"/></div>
+                                    <div class="kpi-label">This Week</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="kpi-card border-secondary">
+                                <div class="kpi-icon text-secondary">
+                                    <i class="fa fa-calendar-o fa-2x"/>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-value text-secondary"><t t-esc="state.data.attendance_kpis.month"/></div>
+                                    <div class="kpi-label">This Month</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6 mb-3">
+                            <div class="kpi-card border-warning" t-on-click="openPendingProcessing" style="cursor: pointer;">
+                                <div class="kpi-icon text-warning">
+                                    <i class="fa fa-hourglass-half fa-2x"/>
+                                </div>
+                                <div class="kpi-content">
+                                    <div class="kpi-value text-warning"><t t-esc="state.data.attendance_kpis.pending"/></div>
+                                    <div class="kpi-label">Pending Processing</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Row -->
+                    <div class="row mb-4">
+                        <div class="col-md-8 mb-3">
+                            <div class="chart-card bg-white rounded shadow-sm p-3">
+                                <canvas id="attendanceChart" height="300"/>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="chart-card bg-white rounded shadow-sm p-3">
+                                <canvas id="deviceStatusChart" height="300"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Commands -->
+                    <div class="row">
+                        <div class="col-12 mb-4">
+                            <div class="list-card bg-white rounded shadow-sm">
+                                <div class="list-header p-3 border-bottom">
+                                    <h5 class="mb-0">
+                                        <i class="fa fa-terminal me-2"/> Recent Commands
+                                    </h5>
+                                </div>
+                                <div class="list-body">
+                                    <table class="table table-hover mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Device</th>
+                                                <th>Command</th>
+                                                <th>Status</th>
+                                                <th>Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="state.data.recent_commands" t-as="cmd" t-key="cmd.id">
+                                                <tr style="cursor: pointer;" t-on-click="() => this.openCommand(cmd.id)">
+                                                    <td><t t-esc="cmd.device"/></td>
+                                                    <td><code><t t-esc="cmd.command"/></code></td>
+                                                    <td>
+                                                        <span t-attf-class="badge {{getStatusBadgeClass(cmd.status)}}">
+                                                            <t t-esc="cmd.status"/>
+                                                        </span>
+                                                    </td>
+                                                    <td><small><t t-esc="cmd.date"/></small></td>
+                                                </tr>
+                                            </t>
+                                            <t t-if="!state.data.recent_commands.length">
+                                                <tr>
+                                                    <td colspan="4" class="text-center text-muted py-4">
+                                                        No recent commands
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </div>
+    </t>
+
+</templates>

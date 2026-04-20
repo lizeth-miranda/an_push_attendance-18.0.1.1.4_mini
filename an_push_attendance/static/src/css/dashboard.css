@@ -1,0 +1,283 @@
+/* Attendance Dashboard Styles */
+
+.o_attendance_dashboard {
+    padding: 20px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    height: 100%;
+}
+
+/* Fix Odoo action container scroll */
+.o_action_manager .o_action.o_attendance_dashboard {
+    overflow-y: auto !important;
+    height: calc(100vh - 46px);
+}
+
+/* Ensure parent containers allow scrolling */
+.o_action_manager {
+    overflow: visible !important;
+}
+
+.o_content {
+    overflow: auto !important;
+}
+
+/* Dashboard scrollbar styling */
+.o_attendance_dashboard::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.o_attendance_dashboard::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.o_attendance_dashboard::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.o_attendance_dashboard::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Add bottom padding for scroll content */
+.o_attendance_dashboard {
+    padding-bottom: 40px !important;
+}
+
+/* Section Titles */
+.section-title {
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+/* KPI Cards */
+.kpi-card {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    height: 100%;
+    border-left: 4px solid transparent;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.kpi-card.bg-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-left-color: #5a67d8;
+}
+
+.kpi-card.bg-success {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    border-left-color: #48bb78;
+}
+
+.kpi-card.bg-warning {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-left-color: #ed8936;
+    color: white;
+}
+
+.kpi-card.bg-danger {
+    background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+    border-left-color: #e53e3e;
+}
+
+.kpi-card.border-primary {
+    border-left-color: #667eea;
+}
+
+.kpi-card.border-info {
+    border-left-color: #17a2b8;
+}
+
+.kpi-card.border-success {
+    border-left-color: #28a745;
+}
+
+.kpi-card.border-warning {
+    border-left-color: #ffc107;
+}
+
+.kpi-card.border-danger {
+    border-left-color: #dc3545;
+}
+
+.kpi-card.border-secondary {
+    border-left-color: #6c757d;
+}
+
+.kpi-icon {
+    margin-right: 15px;
+    opacity: 0.9;
+}
+
+.kpi-content {
+    flex: 1;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.kpi-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Chart Cards */
+.chart-card {
+    height: 350px;
+    transition: all 0.3s ease;
+}
+
+.chart-card:hover {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* List Cards */
+.list-card {
+    overflow: hidden;
+}
+
+.list-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.list-header h5 {
+    font-weight: 600;
+}
+
+.list-body {
+    max-height: 350px;
+    overflow-y: auto;
+}
+
+.list-body table {
+    margin-bottom: 0;
+}
+
+.list-body table thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.list-body table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Badge Styles */
+.badge {
+    padding: 5px 10px;
+    font-weight: 500;
+    border-radius: 20px;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.dashboard-header h2 {
+    color: white;
+}
+
+.dashboard-header small {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.dashboard-header .btn-primary {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dashboard-header .btn-primary:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .kpi-value {
+        font-size: 1.5rem;
+    }
+
+    .kpi-label {
+        font-size: 0.8rem;
+    }
+
+    .kpi-icon {
+        display: none;
+    }
+
+    .chart-card {
+        height: 250px;
+    }
+}
+
+/* Scrollbar styling */
+.list-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.list-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.list-body::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.list-body::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Table styling */
+.table th {
+    font-weight: 600;
+    color: #495057;
+    border-top: none;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* Animation for loading */
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.loading-pulse {
+    animation: pulse 1.5s infinite;
+}

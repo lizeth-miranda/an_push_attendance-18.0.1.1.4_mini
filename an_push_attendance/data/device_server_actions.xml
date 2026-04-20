@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Essential Server Actions for Device Operations - Available from Action Menu -->
+
+    <!-- Archive Device Action -->
+    <record id="action_server_archive_device" model="ir.actions.server">
+        <field name="name">Archive Device</field>
+        <field name="model_id" ref="model_attendance_device"/>
+        <field name="binding_model_id" ref="model_attendance_device"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.write({'active': False})
+        </field>
+        <field name="groups_id" eval="[(4, ref('group_attendance_devices_admin'))]"/>
+    </record>
+
+    <!-- Fetch Device Info -->
+    <record id="action_server_fetch_device_info" model="ir.actions.server">
+        <field name="name">Fetch Device Info</field>
+        <field name="model_id" ref="model_attendance_device"/>
+        <field name="binding_model_id" ref="model_attendance_device"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_fetch_device_info()
+        </field>
+        <field name="groups_id" eval="[(4, ref('group_attendance_devices_admin'))]"/>
+    </record>
+
+    <!-- Download User Info -->
+    <record id="action_server_download_user_info" model="ir.actions.server">
+        <field name="name">Download User Info</field>
+        <field name="model_id" ref="model_attendance_device"/>
+        <field name="binding_model_id" ref="model_attendance_device"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_download_user_info()
+        </field>
+        <field name="groups_id" eval="[(4, ref('group_attendance_devices_admin'))]"/>
+    </record>
+
+    <!-- Download Attendance -->
+    <record id="action_server_download_attendance" model="ir.actions.server">
+        <field name="name">Download Attendance</field>
+        <field name="model_id" ref="model_attendance_device"/>
+        <field name="binding_model_id" ref="model_attendance_device"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_download_attendance()
+        </field>
+        <field name="groups_id" eval="[(4, ref('group_attendance_devices_user'))]"/>
+    </record>
+
+    <!-- Reboot Device -->
+    <record id="action_server_reboot_device" model="ir.actions.server">
+        <field name="name">Reboot Device</field>
+        <field name="model_id" ref="model_attendance_device"/>
+        <field name="binding_model_id" ref="model_attendance_device"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_reboot_device()
+        </field>
+        <field name="groups_id" eval="[(4, ref('group_attendance_devices_admin'))]"/>
+    </record>
+
+    <!-- Map Device Users to Employees -->
+    <record id="action_server_map_device_users" model="ir.actions.server">
+        <field name="name">Map Device Users to Employees</field>
+        <field name="model_id" ref="model_attendance_device"/>
+        <field name="binding_model_id" ref="model_attendance_device"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_map_device_users()
+        </field>
+        <field name="groups_id" eval="[(4, ref('group_attendance_devices_admin'))]"/>
+    </record>
+
+    <!-- Cancel Stuck Commands -->
+    <record id="action_server_cancel_stuck_commands" model="ir.actions.server">
+        <field name="name">Cancel Stuck Commands</field>
+        <field name="model_id" ref="model_attendance_device"/>
+        <field name="binding_model_id" ref="model_attendance_device"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    record.action_cancel_stuck_commands()
+        </field>
+        <field name="groups_id" eval="[(4, ref('group_attendance_devices_admin'))]"/>
+    </record>
+
+</odoo>

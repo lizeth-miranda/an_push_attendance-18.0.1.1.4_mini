@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_attendance_record_report_pdf" model="ir.actions.report">
+        <field name="name">Attendance Record Report</field>
+        <field name="model">attendance.record.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">an_push_attendance.report_attendance</field>
+        <field name="report_file">an_push_attendance.report_attendance</field>
+        <field name="binding_model_id" ref="model_attendance_record_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_attendance">
+   <t t-call="web.html_container">
+       <t t-call="web.internal_layout">
+           <div class="page">
+               <h4 class="text-center mt-2 mb-3">Attendance Record Report</h4>
+
+               <t t-foreach="docs" t-as="doc">
+                   <t t-if="not doc.combine_sheets">
+                       <t t-foreach="doc.employee_ids" t-as="employee">
+                           <div class="row mb-3">
+                               <div class="col-6">
+                                   <strong>Employee: </strong><span t-field="employee.name"/><br/>
+                                   <strong>Department: </strong><span t-field="employee.department_id.name"/>
+                               </div>
+                               <div class="col-6 text-right">
+                                   <strong>From: </strong><span t-field="doc.start_date"/><br/>
+                                   <strong>To: </strong><span t-field="doc.end_date"/>
+                               </div>
+                           </div>
+
+                           <table class="table table-sm table-bordered">
+                               <thead>
+                                   <tr>
+                                       <th class="text-center">Date</th>
+                                       <th class="text-center">Day</th>
+                                       <th class="text-center">Time</th>
+                                       <th class="text-center">Device</th>
+                                       <th class="text-center">Status</th>
+                                       <th class="text-center">Shift Period</th>
+                                   </tr>
+                               </thead>
+                               <tbody>
+                                   <t t-set="date_range" t-value="get_date_range(doc.start_date, doc.end_date)"/>
+                                   <t t-foreach="date_range" t-as="current_date">
+                                       <t t-set="records" t-value="env['attendance.record'].search([
+                                           ('mapped_employee_id', '=', employee.id),
+                                           ('timestamp', '>=', datetime.combine(current_date, datetime.min.time())),
+                                           ('timestamp', '&lt;=', datetime.combine(current_date, datetime.max.time()))
+                                       ], order='timestamp asc')"/>
+
+                                       <t t-if="records">
+                                           <t t-foreach="records" t-as="record">
+                                               <tr>
+                                                   <td class="text-center"><t t-esc="current_date.strftime('%Y-%m-%d')"/></td>
+                                                   <td class="text-center"><t t-esc="current_date.strftime('%A')"/></td>
+                                                   <td class="text-center"><t t-esc="record.timestamp.strftime('%H:%M')"/></td>
+                                                   <td class="text-center"><span t-field="record.device_id.name"/></td>
+                                                   <td class="text-center">
+                                                       <t t-set="prev_record" t-value="env['attendance.record'].search([
+                                                           ('mapped_employee_id', '=', employee.id),
+                                                           ('timestamp', '&lt;', record.timestamp),
+                                                           ('timestamp', '>=', datetime.combine(current_date, datetime.min.time()))
+                                                       ], order='timestamp desc', limit=1)"/>
+                                                       <t t-esc="'Check In' if not prev_record else 'Check Out'"/>
+                                                   </td>
+                                                   <td class="text-center">
+                                                       <t t-set="hour" t-value="record.timestamp.hour"/>
+                                                       <t t-esc="'Morning' if 5 &lt;= hour &lt; 12 else 'Afternoon' if 12 &lt;= hour &lt; 17 else 'Evening'"/>
+                                                   </td>
+                                               </tr>
+                                           </t>
+                                       </t>
+                                       <t t-elif="doc.show_all_days">
+                                           <tr style="color: red;">
+                                               <td class="text-center"><t t-esc="current_date.strftime('%Y-%m-%d')"/></td>
+                                               <td class="text-center"><t t-esc="current_date.strftime('%A')"/></td>
+                                               <td class="text-center">-</td>
+                                               <td class="text-center">-</td>
+                                               <td class="text-center">-</td>
+                                               <td class="text-center">-</td>
+                                           </tr>
+                                       </t>
+                                   </t>
+                               </tbody>
+                           </table>
+                           <div class="page-break"/>
+                       </t>
+                   </t>
+                   <t t-else="">
+                       <div class="row mb-3">
+                           <div class="col-12 text-right">
+                               <strong>Period: </strong>
+                               <span t-field="doc.start_date"/> - <span t-field="doc.end_date"/>
+                           </div>
+                       </div>
+                       <table class="table table-sm table-bordered">
+                           <thead>
+                               <tr>
+                                   <th class="text-center">Employee</th>
+                                   <th class="text-center">Department</th>
+                                   <th class="text-center">Date</th>
+                                   <th class="text-center">Day</th>
+                                   <th class="text-center">Time</th>
+                                   <th class="text-center">Device</th>
+                                   <th class="text-center">Status</th>
+                                   <th class="text-center">Shift Period</th>
+                               </tr>
+                           </thead>
+                           <tbody>
+                               <t t-foreach="doc.employee_ids" t-as="employee">
+                                   <t t-set="date_range" t-value="get_date_range(doc.start_date, doc.end_date)"/>
+                                   <t t-foreach="date_range" t-as="current_date">
+                                       <t t-set="records" t-value="env['attendance.record'].search([
+                                           ('mapped_employee_id', '=', employee.id),
+                                           ('timestamp', '>=', datetime.combine(current_date, datetime.min.time())),
+                                           ('timestamp', '&lt;=', datetime.combine(current_date, datetime.max.time()))
+                                       ], order='timestamp asc')"/>
+
+                                       <t t-if="records">
+                                           <t t-foreach="records" t-as="record">
+                                               <tr>
+                                                   <td class="text-center"><span t-field="employee.name"/></td>
+                                                   <td class="text-center"><span t-field="employee.department_id.name"/></td>
+                                                   <td class="text-center"><t t-esc="current_date.strftime('%Y-%m-%d')"/></td>
+                                                   <td class="text-center"><t t-esc="current_date.strftime('%A')"/></td>
+                                                   <td class="text-center"><t t-esc="record.timestamp.strftime('%H:%M')"/></td>
+                                                   <td class="text-center"><span t-field="record.device_id.name"/></td>
+                                                   <td class="text-center">
+                                                       <t t-set="prev_record" t-value="env['attendance.record'].search([
+                                                           ('mapped_employee_id', '=', employee.id),
+                                                           ('timestamp', '&lt;', record.timestamp),
+                                                           ('timestamp', '>=', datetime.combine(current_date, datetime.min.time()))
+                                                       ], order='timestamp desc', limit=1)"/>
+                                                       <t t-esc="'Check In' if not prev_record else 'Check Out'"/>
+                                                   </td>
+                                                   <td class="text-center">
+                                                       <t t-set="hour" t-value="record.timestamp.hour"/>
+                                                       <t t-esc="'Morning' if 5 &lt;= hour &lt; 12 else 'Afternoon' if 12 &lt;= hour &lt; 17 else 'Evening'"/>
+                                                   </td>
+                                               </tr>
+                                           </t>
+                                       </t>
+                                       <t t-elif="doc.show_all_days">
+                                           <tr style="color: red;">
+                                               <td class="text-center"><span t-field="employee.name"/></td>
+                                               <td class="text-center"><span t-field="employee.department_id.name"/></td>
+                                               <td class="text-center"><t t-esc="current_date.strftime('%Y-%m-%d')"/></td>
+                                               <td class="text-center"><t t-esc="current_date.strftime('%A')"/></td>
+                                               <td class="text-center">-</td>
+                                               <td class="text-center">-</td>
+                                               <td class="text-center">-</td>
+                                               <td class="text-center">-</td>
+                                           </tr>
+                                       </t>
+                                   </t>
+                               </t>
+                           </tbody>
+                       </table>
+                   </t>
+               </t>
+           </div>
+       </t>
+   </t>
+</template>
+</odoo>

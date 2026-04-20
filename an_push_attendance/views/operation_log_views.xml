@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- Tree View -->
+<record id="view_operation_log_tree" model="ir.ui.view">
+    <field name="name">operation.log.tree</field>
+    <field name="model">operation.log</field>
+    <field name="arch" type="xml">
+        <list string="Operation Log">
+            <field name="create_date"/>
+            <field name="device_id"/>
+            <field name="processed"/>
+            <field name="processing_result"/>
+        </list>
+    </field>
+</record>
+        <!-- Form View -->
+<record id="view_operation_log_form" model="ir.ui.view">
+    <field name="name">operation.log.form</field>
+    <field name="model">operation.log</field>
+    <field name="arch" type="xml">
+        <form string="Operation Log">
+            <header>
+<button name="process_log_content"
+        string="Process Log"
+        type="object"
+        class="oe_highlight"
+        invisible="processed == True"/>
+            </header>
+            <sheet>
+                <group>
+                    <field name="device_id"/>
+                    <field name="processed"/>
+                    <field name="processing_result"/>
+                    <field name="log_content"/>
+                    <field name="create_date"/>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+        <!-- Search View -->
+        <record id="view_operation_log_search" model="ir.ui.view">
+            <field name="name">operation.log.search</field>
+            <field name="model">operation.log</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="device_id"/>
+                    <filter name="processed" string="Processed" domain="[('processed', '=', True)]"/>
+                    <filter name="unprocessed" string="Not Processed" domain="[('processed', '=', False)]"/>
+                    <separator/>
+                    <filter name="today" string="Today" domain="[('create_date','>=',context_today().strftime('%Y-%m-%d'))]"/>
+                    <group expand="0" string="Group By">
+                        <filter name="group_by_device" string="Device" context="{'group_by': 'device_id'}"/>
+                        <filter name="group_by_processed" string="Processed" context="{'group_by': 'processed'}"/>
+                        <filter name="group_by_date" string="Date" context="{'group_by': 'create_date:day'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Server Action: Reprocess Selected Logs -->
+        <record id="action_reprocess_operation_logs" model="ir.actions.server">
+            <field name="name">Reprocess</field>
+            <field name="model_id" ref="model_operation_log"/>
+            <field name="binding_model_id" ref="model_operation_log"/>
+            <field name="binding_view_types">list,form</field>
+            <field name="state">code</field>
+            <field name="code">
+records.write({'processed': False, 'processing_result': False})
+records.process_log_content()
+            </field>
+        </record>
+
+        <!-- Action -->
+        <record id="action_operation_log" model="ir.actions.act_window">
+            <field name="name">Operation Logs</field>
+            <field name="res_model">operation.log</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_id" ref="view_operation_log_tree"/>
+            <field name="search_view_id" ref="view_operation_log_search"/>
+        </record>
+
+    </data>
+</odoo>

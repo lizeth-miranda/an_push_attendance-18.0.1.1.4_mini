@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard Action -->
+    <record id="action_attendance_dashboard" model="ir.actions.client">
+        <field name="name">Attendance Dashboard</field>
+        <field name="tag">attendance_dashboard</field>
+    </record>
+
+    <!-- Fallback Form View for Dashboard -->
+    <record id="view_attendance_dashboard_form" model="ir.ui.view">
+        <field name="name">attendance.dashboard.form</field>
+        <field name="model">attendance.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="Attendance Dashboard" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Attendance Dashboard</h1>
+                    </div>
+
+                    <!-- Device KPIs -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h3>Devices Overview</h3>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card bg-primary text-white">
+                                <div class="card-body text-center">
+                                    <h2><field name="total_devices" class="oe_inline"/></h2>
+                                    <p class="mb-0">Total Devices</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-success text-white">
+                                <div class="card-body text-center">
+                                    <h2><field name="online_devices" class="oe_inline"/></h2>
+                                    <p class="mb-0">Online</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-warning text-dark">
+                                <div class="card-body text-center">
+                                    <h2><field name="warning_devices" class="oe_inline"/></h2>
+                                    <p class="mb-0">Warning</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-danger text-white">
+                                <div class="card-body text-center">
+                                    <h2><field name="offline_devices" class="oe_inline"/></h2>
+                                    <p class="mb-0">Offline</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Attendance KPIs -->
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <h3>Attendance Statistics</h3>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card border-primary">
+                                <div class="card-body text-center">
+                                    <h2 class="text-primary"><field name="today_attendance_count" class="oe_inline"/></h2>
+                                    <p class="mb-0">Today</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card border-info">
+                                <div class="card-body text-center">
+                                    <h2 class="text-info"><field name="week_attendance_count" class="oe_inline"/></h2>
+                                    <p class="mb-0">This Week</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card border-secondary">
+                                <div class="card-body text-center">
+                                    <h2 class="text-secondary"><field name="month_attendance_count" class="oe_inline"/></h2>
+                                    <p class="mb-0">This Month</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card border-warning">
+                                <div class="card-body text-center">
+                                    <h2 class="text-warning"><field name="pending_process_count" class="oe_inline"/></h2>
+                                    <p class="mb-0">Pending Processing</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Command & User KPIs -->
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h3>Commands</h3>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card border-info">
+                                        <div class="card-body text-center">
+                                            <h2 class="text-info"><field name="pending_commands" class="oe_inline"/></h2>
+                                            <p class="mb-0">Pending</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card border-danger">
+                                        <div class="card-body text-center">
+                                            <h2 class="text-danger"><field name="failed_commands" class="oe_inline"/></h2>
+                                            <p class="mb-0">Failed</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h3>Device Users</h3>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="card border-primary">
+                                        <div class="card-body text-center">
+                                            <h2 class="text-primary"><field name="total_device_users" class="oe_inline"/></h2>
+                                            <p class="mb-0">Total</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card border-success">
+                                        <div class="card-body text-center">
+                                            <h2 class="text-success"><field name="mapped_users" class="oe_inline"/></h2>
+                                            <p class="mb-0">Mapped</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card border-warning">
+                                        <div class="card-body text-center">
+                                            <h2 class="text-warning"><field name="unmapped_users" class="oe_inline"/></h2>
+                                            <p class="mb-0">Unmapped</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

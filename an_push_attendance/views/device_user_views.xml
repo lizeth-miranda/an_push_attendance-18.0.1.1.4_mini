@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_device_user_form" model="ir.ui.view">
+        <field name="name">device.user.form</field>
+        <field name="model">device.user</field>
+        <field name="arch" type="xml">
+            <form string="Device User Info">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_fingerprint_templates" type="object" class="oe_stat_button" icon="fa-fingerprint">
+                            <field name="fingerprint_count" widget="statinfo" string="Fingerprints"/>
+                        </button>
+                        <button name="action_view_face_templates" type="object" class="oe_stat_button" icon="fa-smile-o">
+                            <field name="face_template_count" widget="statinfo" string="Face Templates"/>
+                        </button>
+                        <button name="action_view_biometric_data" type="object" class="oe_stat_button" icon="fa-database">
+                            <field name="biometric_data_count" widget="statinfo" string="Biometric Data"/>
+                        </button>
+                        <button name="action_view_pictures" type="object" class="oe_stat_button" icon="fa-image">
+                            <field name="picture_count" widget="statinfo" string="Pictures"/>
+                        </button>
+                        <button name="action_view_attendance_records" type="object" class="oe_stat_button" icon="fa-clock-o">
+                            <field name="attendance_count" widget="statinfo" string="Attendance"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="device_id"/>
+                            <field name="pin"/>
+                            <field name="name"/>
+                            <field name="employee_id"/>
+                            <field name="privilege"/>
+                            <field name="password" password="True"/>
+                            <field name="card"/>
+                            <field name="group"/>
+                            <field name="time_zone"/>
+                            <field name="verify"/>
+                            <field name="vice_card"/>
+                            <field name="post_data"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Attendance Records">
+                            <field name="attendance_record_ids" readonly="1">
+                                <list string="Attendance Records">
+                                    <field name="device_id"/>
+                                    <field name="pin"/>
+                                    <field name="timestamp"/>
+                                    <field name="device_local_time"/>
+                                    <field name="check_status"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_device_user_tree" model="ir.ui.view">
+        <field name="name">device.user.tree</field>
+        <field name="model">device.user</field>
+        <field name="arch" type="xml">
+            <list string="Device User Info">
+                <field name="device_id"/>
+                <field name="pin"/>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="privilege"/>
+                <field name="card"/>
+                <field name="group"/>
+                <field name="time_zone"/>
+                <field name="verify"/>
+                <field name="vice_card"/>
+            </list>
+        </field>
+    </record>
+
+
+    <!-- Device User Search View -->
+<record id="view_device_user_search" model="ir.ui.view">
+    <field name="name">device.user.search</field>
+    <field name="model">device.user</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="pin"/>
+            <field name="name"/>
+            <field name="device_id"/>
+            <field name="employee_id"/>
+            <filter name="mapped" string="Mapped to Employee" domain="[('employee_id', '!=', False)]"/>
+            <filter name="unmapped" string="Not Mapped" domain="[('employee_id', '=', False)]"/>
+            <separator/>
+            <group expand="0" string="Group By">
+                <filter name="group_by_device" string="Device" context="{'group_by': 'device_id'}"/>
+                <filter name="group_by_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+            </group>
+        </search>
+    </field>
+</record>
+
+    <record id="action_device_user" model="ir.actions.act_window">
+        <field name="name">Device Users</field>
+        <field name="res_model">device.user</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_device_user_tree"/>
+    </record>
+</odoo>

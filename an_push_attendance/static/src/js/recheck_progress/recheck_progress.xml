@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="an_push_attendance.RecheckProgress">
+        <div class="o_action d-flex flex-column align-items-center justify-content-center p-4"
+             style="min-height: 400px;">
+
+            <div class="card shadow-sm" style="max-width: 600px; width: 100%;">
+                <div class="card-header text-center">
+                    <h4 class="mb-0">Recheck Attendance</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    <!-- Progress Bar -->
+                    <div class="progress mb-3" style="height: 28px;">
+                        <div class="progress-bar progress-bar-striped"
+                             t-att-class="{'progress-bar-animated': isProcessing, 'bg-success': isDone, 'bg-danger': isError}"
+                             role="progressbar"
+                             t-att-style="progressWidth"
+                             t-att-aria-valuenow="state.progress"
+                             aria-valuemin="0" aria-valuemax="100">
+                            <strong><t t-esc="progressText"/></strong>
+                        </div>
+                    </div>
+
+                    <!-- Processing Status -->
+                    <t t-if="isProcessing">
+                        <div class="text-center mb-3">
+                            <div class="mb-2">
+                                <span class="text-muted">Employee </span>
+                                <strong><t t-esc="state.processed"/></strong>
+                                <span class="text-muted"> of </span>
+                                <strong><t t-esc="state.total"/></strong>
+                            </div>
+                            <div class="mb-2" t-if="state.current_employee">
+                                <i class="fa fa-spinner fa-spin me-1"/>
+                                <span>Processing: </span>
+                                <strong><t t-esc="state.current_employee"/></strong>
+                            </div>
+                            <div class="text-muted">
+                                <i class="fa fa-database me-1"/>
+                                <span>Records processed: </span>
+                                <strong><t t-esc="state.records"/></strong>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Done Status -->
+                    <t t-if="isDone">
+                        <div class="alert mb-3" t-att-class="hasErrors ? 'alert-warning' : 'alert-success'">
+                            <div class="text-center">
+                                <i t-att-class="hasErrors ? 'fa fa-exclamation-triangle fa-2x mb-2' : 'fa fa-check-circle fa-2x mb-2'"/>
+                                <h5>Processing Complete</h5>
+                                <p class="mb-1">
+                                    Processed <strong><t t-esc="state.records"/></strong> records
+                                    for <strong><t t-esc="state.total"/></strong> employees
+                                </p>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Error Status -->
+                    <t t-if="isError">
+                        <div class="alert alert-danger mb-3 text-center">
+                            <i class="fa fa-times-circle fa-2x mb-2"/>
+                            <h5>Processing Failed</h5>
+                        </div>
+                    </t>
+
+                    <!-- Errors List -->
+                    <t t-if="hasErrors">
+                        <div class="alert alert-warning mb-3">
+                            <h6><i class="fa fa-exclamation-triangle me-1"/>Errors:</h6>
+                            <ul class="mb-0 small">
+                                <t t-foreach="state.errors" t-as="error" t-key="error_index">
+                                    <li><t t-esc="error"/></li>
+                                </t>
+                            </ul>
+                        </div>
+                    </t>
+
+                    <!-- Action Buttons -->
+                    <div class="text-center" t-if="isDone or isError">
+                        <button class="btn btn-primary me-2" t-on-click="onClose">
+                            <i class="fa fa-check me-1"/>Close
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
